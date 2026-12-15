@@ -30,7 +30,7 @@ li b{font-weight:600}li small{display:block;color:var(--mut);font-size:.75rem;ma
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .cards article{background:radial-gradient(circle at 50% 35%,#3a220e,var(--card));border:1px solid var(--line);border-radius:16px;padding:10px 10px 14px;text-align:center}
 .cards article:first-child:nth-last-child(odd){grid-column:auto}
-.cards img{width:100%;aspect-ratio:4/3;object-fit:contain;filter:drop-shadow(0 6px 8px #0008)}
+.cards img{width:100%;aspect-ratio:4/3;object-fit:contain;filter:drop-shadow(0 6px 8px #0008)}#menues .menu-photo{position:relative;aspect-ratio:4/3;margin-bottom:8px;isolation:isolate}#menues .menu-photo img{position:absolute;height:100%;aspect-ratio:auto;object-fit:contain}#menues .menu-photo .fries{left:0;bottom:0;width:61%;height:74%;z-index:0}#menues .menu-photo .main{left:12%;bottom:0;width:74%;height:100%;z-index:1}#menues .menu-photo .cola{right:1%;bottom:0;width:21%;height:86%;z-index:2}#menues .cards em{font-size:.78rem}
 .cards h3{font:700 1.05rem Georgia,serif;color:var(--cream)}
 .cards em{display:block;font-style:normal;color:var(--mut);font-size:.85rem;margin:2px 0 6px}
 .cards .pr{display:inline-block;background:var(--red);color:#fff;border-radius:99px;padding:4px 14px;font-size:1.05rem}
@@ -50,7 +50,7 @@ const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 D.forEach(s=>{
  nav.insertAdjacentHTML('beforeend',`<a href="#${s.id}">${s.t}</a>`);
  let h=`<section id="${s.id}"><h2>${s.t}</h2>`;
- if(s.wo) h+='<div class="cards">'+s.items.map(i=>`<article><img src="${i[3]}" alt="" loading="lazy"><h3>${esc(i[0])}</h3><em>${esc(i[1])}</em><span class="pr">${i[2]}</span></article>`).join('')+'</div>';
+ if(s.id==='menues'){const fries=D.find(x=>x.id==='snacks').im[1],cola=D.find(x=>x.id==='getraenke').im[1];h+='<div class="cards menu-cards">'+s.items.map(i=>`<article><div class="menu-photo"><img class="fries" src="${fries}" alt="" loading="lazy"><img class="main" src="${i[3]}" alt="${esc(i[0])}" loading="lazy"><img class="cola" src="${cola}" alt="" loading="lazy"></div><h3>${esc(i[0])}</h3><em>mit Pommes &amp; Cola</em><span class="pr">${i[2]}</span></article>`).join('')+'</div>';}else if(s.wo) h+='<div class="cards">'+s.items.map(i=>`<article><img src="${i[3]}" alt="" loading="lazy"><h3>${esc(i[0])}</h3><em>${esc(i[1])}</em><span class="pr">${i[2]}</span></article>`).join('')+'</div>';
  else{
   if(s.im.length) h+='<div class="strip">'+s.im.map(x=>`<div><img src="${x}" alt="" loading="lazy"></div>`).join('')+'</div>';
   h+='<ul>'+s.items.map(i=>`<li><span><b>${esc(i[0])}</b>${i[2]?`<small>${i[2]}</small>`:''}</span><span class="pr">${i[1]}</span></li>`).join('')+'</ul>';
